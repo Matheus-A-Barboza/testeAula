@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mauro.bet - Onde a Diversão Acontece!</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>Mauro.bet</h1>
+        <div id="balance-display">
+            Saldo: R$ <span id="balance">100,00</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="game-lobby">
+            <h2>Bem-vindo! Escolha seu Jogo</h2>
+            <div class="game-grid">
+                <div class="game-card" data-game="tiger">
+                    <div class="icon">🐅</div>
+                    <h3>Fortuna do Tigre</h3>
+                    <p>Alinhe os símbolos da sorte e sinta o poder do tigre dourado!</p>
+                    <button class="play-button">Jogar Agora</button>
+                </div>
+                <div class="game-card" data-game="rabbit">
+                    <div class="icon">🐇</div>
+                    <h3>Coelho Milionário</h3>
+                    <p>Pule para a riqueza com cenouras e diamantes preciosos.</p>
+                    <button class="play-button">Jogar Agora</button>
+                </div>
+                <div class="game-card" data-game="roulette">
+                    <div class="icon">🎡</div>
+                    <h3>Roleta da Sorte</h3>
+                    <p>A clássica aposta em cores. Vermelho, preto ou o raro verde?</p>
+                    <button class="play-button">Jogar Agora</button>
+                </div>
+                <div class="game-card" data-game="crash">
+                <div class="icon">🚀</div>
+                    <h3>Foguete X</h3>
+                    <p>Aposte, veja o foguete subir e retire seus ganhos antes que ele exploda!</p>
+                    <button class="play-button">Jogar Agora</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="tiger-game" class="game-view">
+            <h2 style="color: var(--tiger-orange);">🐅 Fortuna do Tigre 🐅</h2>
+            <div class="slot-grid" id="tiger-grid">
+                <div class="slot-cell">💰</div><div class="slot-cell">💎</div><div class="slot-cell">🐅</div>
+                <div class="slot-cell">💎</div><div class="slot-cell">🐅</div><div class="slot-cell">💰</div>
+                <div class="slot-cell">🐅</div><div class="slot-cell">💰</div><div class="slot-cell">💎</div>
+            </div>
+            <div class="message-area" id="tiger-message">Faça sua aposta para começar!</div>
+            <div class="game-controls">
+                <label for="tiger-bet">Valor da Aposta (R$):</label>
+                <input type="number" id="tiger-bet" value="10" min="1">
+                <button class="spin-button" id="tiger-spin-button">Girar</button>
+            </div>
+            <button class="back-to-lobby">Voltar ao Lobby</button>
+        </section>
+
+        <section id="rabbit-game" class="game-view">
+            <h2 style="color: var(--rabbit-pink);">🐇 Coelho Milionário 🐇</h2>
+            <div class="slot-grid" id="rabbit-grid">
+                <div class="slot-cell">🥕</div><div class="slot-cell">💎</div><div class="slot-cell">🐇</div>
+                <div class="slot-cell">💎</div><div class="slot-cell">🐇</div><div class="slot-cell">🥕</div>
+                <div class="slot-cell">🐇</div><div class="slot-cell">🥕</div><div class="slot-cell">💎</div>
+            </div>
+            <div class="message-area" id="rabbit-message">Faça sua aposta para começar!</div>
+            <div class="game-controls">
+                <label for="rabbit-bet">Valor da Aposta (R$):</label>
+                <input type="number" id="rabbit-bet" value="10" min="1">
+                <button class="spin-button" id="rabbit-spin-button">Girar</button>
+            </div>
+            <button class="back-to-lobby">Voltar ao Lobby</button>
+        </section>
+
+        <section id="roulette-game" class="game-view">
+            <h2>🎡 Roleta da Sorte 🎡</h2>
+            <div id="roulette-wheel"><span id="wheel-result">?</span></div>
+            <div class="message-area" id="roulette-message">Faça sua aposta!</div>
+            <div class="game-controls">
+                <label for="roulette-bet">Valor da Aposta (R$):</label>
+                <input type="number" id="roulette-bet" value="10" min="1">
+                <div class="bet-choices">
+                    <button class="bet-btn bet-red" data-choice="red">Vermelho (2x)</button>
+                    <button class="bet-btn bet-black" data-choice="black">Preto (2x)</button>
+                    <button class="bet-btn bet-green" data-choice="green">Verde (14x)</button>
+                </div>
+                <button class="spin-button" id="roulette-spin-button">Girar a Roleta!</button>
+            </div>
+            <button class="back-to-lobby">Voltar ao Lobby</button>
+        </section>
+
+        <section id="crash-game" class="game-view">
+            <h2 style="color: #6c5ec7;">🚀 Foguete X</h2>
+            <div id="crash-screen">
+                <div id="crash-multiplier">1.00</div>
+            </div>
+            <div class="message-area" id="crash-message"> Faça sua Aposta para a prócima decolagem</div>
+            <div class="game-controls" id="crash-controls">
+                <div id="crash-bet-setup">
+                    <label for="crash-bet">Valor da Aposta (R$):</label>
+                    <input type="number" id="crash-bet" value="10" min="1">
+                    <button class="spin-button" id="crash-bet-button">Apostar</button>
+                </div>
+                <div id="crash-cashout-setup" style="display: none;">
+                    <button class="spin-button" id="crash-cashout-button">Retirar Ganhos</button>
+                </div>
+            </div>
+            <button class="back-to-lobby">Voltar ao Lobby</button>
+        </section>
+
+    </main>
+    
+    <script src="js/script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+:root {
+    --bg-dark: #121212;
+    --bg-light: #1e1e1e;
+    --primary-color: #0f3460;
+    --secondary-color: #e94560;
+    --text-color: #e0e0e0;
+    --gold: #f1c40f;
+    --green: #2ecc71;
+    --red: #e74c3c;
+    --black: #34495e;
+    --tiger-orange: #f39c12;
+    --rabbit-pink: #ff79c6;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-color);
+    margin: 0;
+    text-align: center;
+}
+
+/* --- Header Fixo --- */
+.main-header {
+    background-color: var(--bg-light);
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main-header h1 {
+    color: var(--gold);
+    font-size: 1.8em;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+#balance-display {
+    font-size: 1.4em;
+    font-weight: 700;
+    background: var(--primary-color);
+    padding: 8px 15px;
+    border-radius: 8px;
+    color: white;
+}
+
+.container {
+    padding: 30px;
+}
+
+/* --- Estilos do Lobby --- */
+#game-lobby h2 {
+    font-size: 2em;
+    margin-bottom: 30px;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.game-card {
+    background-color: var(--bg-light);
+    border-radius: 15px;
+    padding: 20px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 2px solid transparent;
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    border-color: var(--gold);
+}
+
+.game-card .icon { font-size: 5em; }
+.game-card h3 { font-size: 1.5em; margin: 10px 0; }
+.game-card p { opacity: 0.7; min-height: 40px; }
+
+.play-button {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 12px 25px;
+    font-size: 1em;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    text-transform: uppercase;
+    margin-top: 15px;
+}
+
+/* --- Estilos Gerais dos Jogos --- */
+.game-view {
+    display: none; /* Escondido por padrão */
+    max-width: 600px;
+    margin: auto;
+    background-color: var(--bg-light);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.game-view h2 { font-size: 2.2em; margin-top: 0; }
+
+.back-to-lobby {
+    background-color: var(--black);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 30px;
+    font-weight: 600;
+}
+
+.game-controls { margin-top: 20px; }
+.game-controls label { display: block; margin-bottom: 5px; font-weight: 600; }
+.game-controls input {
+    width: 80%; max-width: 200px; padding: 10px; font-size: 1.2em;
+    border-radius: 5px; border: 2px solid var(--primary-color);
+    background-color: var(--bg-dark); color: var(--text-color); text-align: center;
+}
+.spin-button {
+    padding: 15px 30px; font-size: 1.3em; font-weight: 700; border: none;
+    border-radius: 8px; cursor: pointer; margin-top: 20px;
+    text-transform: uppercase; transition: background-color 0.3s;
+}
+.spin-button:disabled { background-color: #555; cursor: not-allowed; }
+.message-area { margin-top: 20px; font-size: 1.2em; font-weight: 600; min-height: 25px; }
+
+/* --- Estilos Roleta --- */
+#roulette-wheel {
+    width: 200px; height: 200px; border: 10px solid var(--gold); border-radius: 50%;
+    margin: 20px auto; display: flex; justify-content: center; align-items: center;
+    background-color: var(--primary-color);
+    transition: transform 4s cubic-bezier(0.25, 0.1, 0.25, 1), background-color 0.5s;
+}
+#wheel-result { font-size: 3em; font-weight: 700; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); }
+.spinning { transform: rotate(3600deg); }
+.bet-choices button {
+    padding: 12px 20px; margin: 5px; border: none; border-radius: 5px;
+    font-size: 1em; font-weight: 600; color: white; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s; min-width: 100px;
+}
+.bet-choices button:hover:not(:disabled) { transform: translateY(-3px); }
+.bet-choices button.active { box-shadow: 0 0 15px var(--gold); border: 2px solid var(--gold); }
+.bet-red { background-color: var(--red); } 
+.bet-black { background-color: var(--black); } 
+.bet-green { background-color: var(--green); }
+#roulette-spin-button { background-color: var(--secondary-color); color: white; }
+
+/* --- Estilos Slots --- */
+.slot-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    background-color: var(--primary-color); padding: 15px;
+    border-radius: 10px; margin: 20px auto; border: 5px solid var(--gold);
+}
+.slot-cell {
+    background-color: var(--bg-dark); height: 100px; display: flex;
+    justify-content: center; align-items: center; font-size: 4em;
+    border-radius: 5px; transition: transform 0.2s;
+}
+.reeling { animation: reel-blur 0.1s infinite; }
+@keyframes reel-blur {
+    0% { opacity: 0.5; transform: translateY(-10px); }
+    50% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0.5; transform: translateY(10px); }
+}
+#tiger-spin-button { background-color: var(--tiger-orange); color: white; }
+#rabbit-spin-button { background-color: var(--rabbit-pink); color: white; }

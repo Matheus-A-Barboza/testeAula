@@ -1,0 +1,166 @@
+// O evento DOMContentLoaded garante que o script só rode após o HTML estar completamente carregado.
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // --- ESTADO GLOBAL ---
+    let balance = 100;
+    const balanceEl = document.getElementById('balance');
+
+    const updateBalance = (amount) => {
+        balance = amount;
+        balanceEl.textContent = balance.toFixed(2).replace('.', ',');
+    };
+
+    // --- NAVEGAÇÃO ---
+    const lobbyView = document.getElementById('game-lobby');
+    const gameViews = document.querySelectorAll('.game-view');
+    const gameCards = document.querySelectorAll('.game-card');
+    const backButtons = document.querySelectorAll('.back-to-lobby');
+
+    const showView = (viewId) => {
+        lobbyView.style.display = 'none';
+        gameViews.forEach(v => v.style.display = 'none');
+        document.getElementById(viewId).style.display = 'block';
+    };
+
+    gameCards.forEach(card => {
+        card.addEventListener('click', () => {
+            const gameName = card.dataset.game;
+            showView(`${gameName}-game`);
+        });
+    });
+
+    backButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            lobbyView.style.display = 'block';
+            gameViews.forEach(v => v.style.display = 'none');
+        });
+    });
+
+    // --- LÓGICA DA ROLETA ---
+    (() => {
+        const betAmountEl = document.getElementById('roulette-bet');
+        const spinButton = document.getElementById('roulette-spin-button');
+        const messageArea = document.getElementById('roulette-message');
+        const wheel = document.getElementById('roulette-wheel');
+        const wheelResultEl = document.getElementById('wheel-result');
+        const choiceButtons = document.querySelectorAll('#roulette-game .bet-choices .bet-btn');
+        let currentChoice = null;
+        let isSpinning = false;
+
+        choiceButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                if (isSpinning) return;
+                choiceButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                currentChoice = button.dataset.choice;
+            });
+        });
+
+        spinButton.addEventListener('click', () => {
+            if (isSpinning) return;
+            const betAmount = parseInt(betAmountEl.value);
+
+            if (!currentChoice) { messageArea.textContent = 'Escolha uma cor!'; return; }
+            if (isNaN(betAmount) || betAmount <= 0) { messageArea.textContent = 'Aposta inválida!'; return; }
+            if (betAmount > balance) { messageArea.textContent = 'Saldo insuficiente!'; return; }
+
+            isSpinning = true;
+            spinButton.disabled = true;
+            choiceButtons.forEach(b => b.disabled = true);
+            
+            updateBalance(balance - betAmount);
+            messageArea.textContent = 'Girando...';
+            wheel.classList.add('spinning');
+            wheelResultEl.textContent = '?';
+
+            setTimeout(() => {
+                const randomNumber = Math.floor(Math.random() * 37);
+                let winningColor = (randomNumber === 0) ? 'green' : (randomNumber <= 18) ? 'red' : 'black';
+
+                wheel.classList.remove('spinning');
+                wheelResultEl.textContent = randomNumber;
+                wheel.style.backgroundColor = getComputedStyle(document.documentElement).getPropertyValue(`--${winningColor}`);
+
+                if (currentChoice === winningColor) {
+                    const payout = betAmount * (winningColor === 'green' ? 14 : 2);
+                    messageArea.textContent = `GANHOU! +R$ ${payout.toFixed(2)}`;
+                    updateBalance(balance + payout);
+                } else {
+                    messageArea.textContent = `Perdeu. O resultado foi ${randomNumber} ${winningColor}.`;
+                }
+
+                currentChoice = null;
+                choiceButtons.forEach(btn => { btn.classList.remove('active'); btn.disabled = false; });
+                spinButton.disabled = false;
+                isSpinning = false;
+            }, 4000);
+        });
+    })();
+
+    // --- LÓGICA DOS SLOTS (REUTILIZÁVEL) ---
+    const initializeSlotGame = (gameName, symbols) => {
+        const gridCells = document.querySelectorAll(`#${gameName}-grid .slot-cell`);
+        const spinButton = document.getElementById(`${gameName}-spin-button`);
+        const betAmountEl = document.getElementById(`${gameName}-bet`);
+        const messageArea = document.getElementById(`${gameName}-message`);
+        let isSpinning = false;
+
+        const getRandomSymbol = () => symbols[Math.floor(Math.random() * symbols.length)];
+
+        spinButton.addEventListener('click', () => {
+            if (isSpinning) return;
+            const betAmount = parseInt(betAmountEl.value);
+
+            if (isNaN(betAmount) || betAmount <= 0) { messageArea.textContent = 'Aposta inválida!'; return; }
+            if (betAmount > balance) { messageArea.textContent = 'Saldo insuficiente!'; return; }
+
+            isSpinning = true;
+            spinButton.disabled = true;
+            updateBalance(balance - betAmount);
+            messageArea.textContent = 'Girando...';
+            gridCells.forEach(cell => cell.classList.add('reeling'));
+
+            setTimeout(() => {
+                const finalGrid = Array.from({ length: 9 }, () => getRandomSymbol());
+                gridCells.forEach((cell, i) => {
+                    cell.textContent = finalGrid[i].icon;
+                    cell.classList.remove('reeling');
+                });
+                
+                let totalPayout = 0;
+                const winningLines = [ [0,1,2], [3,4,5], [6,7,8], [0,3,6], [1,4,7], [2,5,8], [0,4,8], [2,4,6] ];
+                
+                winningLines.forEach(line => {
+                    const [a, b, c] = line;
+                    if (finalGrid[a].icon === finalGrid[b].icon && finalGrid[b].icon === finalGrid[c].icon) {
+                        totalPayout += betAmount * finalGrid[a].multiplier;
+                    }
+                });
+
+                if (totalPayout > 0) {
+                    messageArea.textContent = `VITÓRIA! Você ganhou R$ ${totalPayout.toFixed(2)}!`;
+                    updateBalance(balance + totalPayout);
+                } else {
+                    messageArea.textContent = 'Não foi dessa vez. Tente de novo!';
+                }
+                
+                spinButton.disabled = false;
+                isSpinning = false;
+            }, 2000);
+        });
+    };
+    
+    // --- CONFIGURAÇÃO DE CADA JOGO DE SLOT ---
+    const tigerSymbols = [
+        { icon: '💰', multiplier: 2 }, { icon: '💎', multiplier: 5 }, { icon: '🐅', multiplier: 10 }
+    ];
+    const rabbitSymbols = [
+        { icon: '🥕', multiplier: 2 }, { icon: '💎', multiplier: 5 }, { icon: '🐇', multiplier: 10 }
+    ];
+
+    initializeSlotGame('tiger', tigerSymbols);
+    initializeSlotGame('rabbit', rabbitSymbols);
+
+    // --- INICIALIZAÇÃO ---
+    updateBalance(100); // Saldo inicial
+});
